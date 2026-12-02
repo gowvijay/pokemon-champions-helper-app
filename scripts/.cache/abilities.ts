@@ -5,6 +5,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			this.effectState.checkedAngerShell = !(effect.effectType === "Move" && !effect.multihit);
 		},
 	},
+	auraguard: {
+		inherit: true,
+		isNonstandard: null,
+	},
 	berserk: {
 		inherit: true,
 		onDamage(damage, target, source, effect) {
@@ -31,6 +35,25 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	firemane: {
 		inherit: true,
 		isNonstandard: null,
+	},
+	flashfire: {
+		inherit: true,
+		onEnd: undefined, // no inherit
+		condition: {
+			inherit: true,
+			onModifyAtk(atk, attacker, defender, move) {
+				if (move.type === 'Fire') {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+			onModifySpA(atk, attacker, defender, move) {
+				if (move.type === 'Fire') {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+		},
 	},
 	healer: {
 		inherit: true,
@@ -83,6 +106,22 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	spicyspray: {
 		inherit: true,
 		isNonstandard: null,
+	},
+	stalwart: {
+		inherit: true,
+		onModifyMove(move) {
+			// most of the implementation is in Battle#getTarget
+			move.tracksTarget = move.target !== 'scripted';
+			move.flags.bypasssub = 1;
+		},
+	},
+	toxicboost: {
+		inherit: true,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+				return this.chainModify(2);
+			}
+		},
 	},
 	unseenfist: {
 		inherit: true,

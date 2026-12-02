@@ -74,3 +74,7 @@ A local application and Pokédex database specifically built for querying availa
   - [x] Installed GitHub CLI (`gh` `2.105.0`) at `/usr/local/bin/gh` and created public repository [`gowvijay/pokemon-champions-helper-app`](https://github.com/gowvijay/pokemon-champions-helper-app).
   - [x] Added `.github/workflows/pages.yml` to run `npm test` and deploy static assets (`index.html`, `src/`, and `public/` if non-empty) to GitHub Pages on every push to `main`.
   - [x] Enabled GitHub Pages (GitHub Actions workflow) and verified live deployment at https://gowvijay.github.io/pokemon-champions-helper-app/.
+- [x] **Regulation M-D Data Sync** *(Completed)*
+  - [x] Added `--force` / `-f` flag to `scripts/sync-data.js` to bypass `scripts/.cache/` and fetch latest upstream `data/mods/champions/` files.
+  - [x] Re-synced `src/data/champions_db.json` (0.82 MB) to **371 legal Pokémon** (+30 Regulation M-D additions including Heatran/Heatran-Mega, Latias/Latios + Megas, Regirock/Regice/Registeel/Regigigas/Regieleki/Regidrago, Cobalion/Terrakion/Virizion, Dondozo, Tatsugiri + Megas, Porygon-Z, Flygon, Flamigo, Grafaiai, etc.), **520 unique moves**, and **225 unique abilities**.
+  - [x] Updated `tests/query-engine.test.js`, `index.html`, and `README.md` for the updated dataset.

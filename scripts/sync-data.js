@@ -96,11 +96,12 @@ function calculateDefensiveMatchups(types) {
 }
 
 async function main() {
+  const forceRefresh = process.argv.includes('--force') || process.argv.includes('-f');
   console.log("=== Starting Pokémon Champions Data Ingestion ===");
 
-  const formatsText = await getCachedOrFetch('formats-data', URLS.formatsData);
-  const learnsetsText = await getCachedOrFetch('learnsets', URLS.learnsets);
-  const abilitiesModText = await getCachedOrFetch('abilities', URLS.championsAbilities);
+  const formatsText = await getCachedOrFetch('formats-data', URLS.formatsData, forceRefresh);
+  const learnsetsText = await getCachedOrFetch('learnsets', URLS.learnsets, forceRefresh);
+  const abilitiesModText = await getCachedOrFetch('abilities', URLS.championsAbilities, forceRefresh);
 
   const formatsData = parseShowdownTs(formatsText, 'FormatsData');
   const championsLearnsets = parseShowdownTs(learnsetsText, 'Learnsets');

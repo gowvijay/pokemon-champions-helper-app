@@ -66,9 +66,9 @@ Open your browser to:
   - Query combinations like: *"Resists Water AND Fairy"* or *"Immune to Ground AND Not Weak to Rock"*.
 
 - **📖 Complete Pokémon Champions Database**:
-  - **341 Verified Legal Species**: Filters out illegal and past generation entries.
-  - **510 Legal Moves**: Move category (Physical, Special, Status), power, accuracy, priority, and PP.
-  - **215 Abilities**: Accurate descriptions, including Champions-exclusive custom and rebalanced abilities (*Dragonize*, *Eelevate*, *Fire Mane*, *Megasol*, *Piercing Drill*, *Spicy Spray*, etc.).
+  - **371 Verified Legal Species**: Filters out illegal and past generation entries (including Regulation M-D additions).
+  - **520 Legal Moves**: Move category (Physical, Special, Status), power, accuracy, priority, and PP.
+  - **225 Abilities**: Accurate descriptions, including Champions-exclusive custom and rebalanced abilities (*Dragonize*, *Eelevate*, *Fire Mane*, *Megasol*, *Piercing Drill*, *Spicy Spray*, etc.).
   - Includes alternate forms and Mega Evolutions.
 
 - **🔍 Advanced Multi-Dimensional Filtering**:

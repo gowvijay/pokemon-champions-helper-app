@@ -37,10 +37,13 @@ console.log('======================================================\n');
 // 1. Initialization
 test('Engine initializes successfully with champions_db.json', () => {
   const engine = new PokemonQueryEngine(db);
-  assert.strictEqual(engine.pokemon.length, 341);
+  assert.strictEqual(engine.pokemon.length, 371);
   assert(Object.keys(engine.moves).length >= 500);
   assert(Object.keys(engine.abilities).length >= 200);
   assert.strictEqual(engine.types.length, 18);
+  for (const id of ['heatran', 'heatranmega', 'latios', 'latiosmega', 'dondozo', 'tatsugiricurlymega', 'regieleki', 'porygonz']) {
+    assert(engine.pokemon.find(p => p.id === id), `Expected Regulation M-D Pokémon ${id} to be present`);
+  }
 });
 
 // 2. Dual-Type Defensive Arithmetic
@@ -260,7 +263,7 @@ test('Query: Filter Pokémon with Custom Champions abilities', () => {
 test('Query: Search Abilities helper', () => {
   const engine = new PokemonQueryEngine(db);
   const customOnly = engine.searchAbilities('', { isCustomOnly: true });
-  assert.strictEqual(customOnly.length, 13, 'There should be 13 custom Champions abilities');
+  assert.strictEqual(customOnly.length, 16, 'There should be 16 custom Champions abilities');
 });
 
 // 7. Base Stat Threshold Filters
@@ -313,7 +316,7 @@ test('Query: Species Types Exact & Mega filtering', () => {
   for (const p of qNonMegas.results) {
     assert.strictEqual(p.isMega, false);
   }
-  assert.strictEqual(qMegas.results.length + qNonMegas.results.length, 341);
+  assert.strictEqual(qMegas.results.length + qNonMegas.results.length, engine.pokemon.length);
 });
 
 // 9. Full Text Search & Dex Number
