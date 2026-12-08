@@ -6,6 +6,7 @@ const { Dex } = require('@pkmn/dex');
 
 const CACHE_DIR = path.join(__dirname, '.cache');
 const OUTPUT_FILE = path.join(__dirname, '../src/data/champions_db.json');
+const REGULATIONS_FILE = path.join(__dirname, 'regulations.json');
 
 const URLS = {
   formatsData: 'https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/champions/formats-data.ts',
@@ -108,6 +109,9 @@ async function main() {
   const championsAbilities = parseShowdownTs(abilitiesModText, 'Abilities');
 
   const gen9Dex = Dex.forGen(9);
+  const regulationsMap = fs.existsSync(REGULATIONS_FILE)
+    ? JSON.parse(fs.readFileSync(REGULATIONS_FILE, 'utf8'))
+    : {};
 
   // Filter legal species in Champions
   const legalKeys = Object.keys(formatsData).filter(key => {
@@ -211,6 +215,7 @@ async function main() {
       bst,
       abilities: abilitySlots,
       tier: formatEntry.tier,
+      regulation: regulationsMap[species.id] || regulationsMap[key] || 'M-D',
       heightm: species.heightm,
       weightkg: species.weightkg,
       sprite: spriteShowdown,
@@ -231,7 +236,8 @@ async function main() {
       generatedAt: new Date().toISOString(),
       game: 'Pokémon Champions',
       totalPokemon: pokemonList.length,
-      types: ATK_TYPES
+      types: ATK_TYPES,
+      regulations: ['M-A', 'M-B', 'M-C', 'M-D']
     },
     types: ATK_TYPES,
     pokemon: pokemonList,

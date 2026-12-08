@@ -653,6 +653,7 @@
         maxHp = null,
         statBias = null, // 'physical', 'special', 'fast', 'tank'
         tiers = [], // Tier filters e.g. ['OU', 'UU']
+        regulations = [], // Regulation debut filters e.g. ['M-C', 'M-D']
         isMega = null, // true = only Megas, false = exclude Megas, null = all
         sortBy = 'num', // 'num', 'bst', 'spe', 'atk', 'spa', 'def', 'spd', 'hp', 'name'
         sortOrder = 'asc', // 'asc' or 'desc'
@@ -704,6 +705,11 @@
 
         // 2. Format / Tier filter
         if (tiers.length > 0 && !tiers.includes(p.tier)) {
+          continue;
+        }
+
+        // 2b. Regulation Debut filter
+        if (regulations.length > 0 && !regulations.includes(p.regulation)) {
           continue;
         }
 
@@ -961,6 +967,7 @@
     _calculateFacets(pokemonList) {
       const typeCounts = {};
       const tierCounts = {};
+      const regulationCounts = {};
       let megaCount = 0;
       let totalBst = 0;
       let totalSpe = 0;
@@ -974,6 +981,9 @@
         if (p.tier) {
           tierCounts[p.tier] = (tierCounts[p.tier] || 0) + 1;
         }
+        if (p.regulation) {
+          regulationCounts[p.regulation] = (regulationCounts[p.regulation] || 0) + 1;
+        }
         if (p.isMega) megaCount++;
         totalBst += p.bst;
         totalSpe += p.baseStats.spe;
@@ -984,11 +994,21 @@
         total: pokemonList.length,
         types: typeCounts,
         tiers: tierCounts,
+        regulations: regulationCounts,
         megas: megaCount,
         nonMegas: pokemonList.length - megaCount,
         averageBst: Math.round(totalBst / count),
         averageSpeed: Math.round(totalSpe / count)
       };
+    }
+
+    /**
+     * Get unique available regulations in debut order
+     */
+    getAvailableRegulations() {
+      const order = ['M-A', 'M-B', 'M-C', 'M-D'];
+      const present = new Set(this.pokemon.map(p => p.regulation).filter(Boolean));
+      return order.filter(r => present.has(r));
     }
 
     /**

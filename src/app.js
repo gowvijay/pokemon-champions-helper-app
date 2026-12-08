@@ -16,6 +16,7 @@
     speciesTypes: new Set(),
     speciesTypeMode: 'any',
     tiers: new Set(),
+    regulations: new Set(),
     megaFilter: 'all', // 'all' | 'true' | 'false'
     moves: [], // Array of { id, name }
     moveMode: 'all', // 'all' | 'any'
@@ -43,6 +44,11 @@
     randomPokemonBtn: document.getElementById('random-pokemon-btn'),
     headerTotalCount: document.getElementById('header-total-count'),
     
+    // Regulation Debut
+    regulationPills: document.querySelectorAll('#regulation-pill-group .regulation-pill'),
+    clearRegulationsBtn: document.getElementById('clear-regulations-btn'),
+    regulationSummary: document.getElementById('regulation-selection-summary'),
+
     // Defensive Matrix
     includeAbilitiesToggle: document.getElementById('include-abilities-toggle'),
     defenseMatchModeToggle: document.getElementById('defense-match-mode-toggle'),
@@ -326,6 +332,36 @@
       state.speciesTypeMode = e.target.value;
       runQuery();
     });
+
+    // Regulation Debut Pills (Multi-Select)
+    els.regulationPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const reg = pill.dataset.regulation;
+        if (state.regulations.has(reg)) {
+          state.regulations.delete(reg);
+          pill.classList.remove('active');
+          pill.setAttribute('aria-pressed', 'false');
+        } else {
+          state.regulations.add(reg);
+          pill.classList.add('active');
+          pill.setAttribute('aria-pressed', 'true');
+        }
+        updateRegulationSummary();
+        runQuery();
+      });
+    });
+
+    if (els.clearRegulationsBtn) {
+      els.clearRegulationsBtn.addEventListener('click', () => {
+        state.regulations.clear();
+        els.regulationPills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        updateRegulationSummary();
+        runQuery();
+      });
+    }
 
     // Tier Pills
     els.tierPills.forEach(pill => {
@@ -611,6 +647,11 @@
       params.tiers = Array.from(state.tiers);
     }
 
+    // Regulations
+    if (state.regulations.size > 0) {
+      params.regulations = Array.from(state.regulations);
+    }
+
     // Mega Filter
     if (state.megaFilter === 'true') {
       params.isMega = true;
@@ -742,6 +783,20 @@
       }});
     }
 
+    if (state.regulations.size > 0) {
+      const order = ['M-A', 'M-B', 'M-C', 'M-D'];
+      const sortedRegs = order.filter(r => state.regulations.has(r));
+      chips.push({ label: `Regulations: ${sortedRegs.join(', ')}`, onRemove: () => {
+        state.regulations.clear();
+        els.regulationPills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        updateRegulationSummary();
+        runQuery();
+      }});
+    }
+
     if (state.megaFilter !== 'all') {
       chips.push({ label: state.megaFilter === 'true' ? 'Megas Only' : 'No Megas', onRemove: () => {
         state.megaFilter = 'all';
@@ -836,6 +891,7 @@
     state.speciesTypes.clear();
     state.speciesTypeMode = 'any';
     state.tiers.clear();
+    state.regulations.clear();
     state.megaFilter = 'all';
     state.moves = [];
     state.abilities = [];
@@ -863,13 +919,34 @@
     els.typeChipsGrid.querySelectorAll('.type-chip').forEach(c => c.classList.remove('selected'));
     els.speciesTypeChips.querySelectorAll('.species-chip').forEach(c => c.classList.remove('active'));
     els.tierPills.forEach(p => p.classList.remove('active'));
+    els.regulationPills.forEach(p => {
+      p.classList.remove('active');
+      p.setAttribute('aria-pressed', 'false');
+    });
     els.formPills.forEach(p => p.classList.toggle('active', p.dataset.mega === 'all'));
     els.statBiasBtns.forEach(b => b.classList.toggle('active', b.dataset.bias === 'all'));
 
     renderSelectedMoves();
     renderSelectedAbilities();
+    updateRegulationSummary();
     updateDefenseSummary();
     runQuery();
+  }
+
+  /**
+   * Update Regulation Debut Summary & Clear Button
+   */
+  function updateRegulationSummary() {
+    if (!els.regulationSummary || !els.clearRegulationsBtn) return;
+    if (state.regulations.size === 0) {
+      els.regulationSummary.textContent = 'Showing all regulations (M-A through M-D). Select one or more to filter.';
+      els.clearRegulationsBtn.classList.add('hidden');
+    } else {
+      const order = ['M-A', 'M-B', 'M-C', 'M-D'];
+      const selected = order.filter(r => state.regulations.has(r));
+      els.regulationSummary.innerHTML = `Showing Pokémon added in <strong>${selected.join(' + ')}</strong> only.`;
+      els.clearRegulationsBtn.classList.remove('hidden');
+    }
   }
 
   /**

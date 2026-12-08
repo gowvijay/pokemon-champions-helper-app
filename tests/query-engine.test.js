@@ -319,6 +319,23 @@ test('Query: Species Types Exact & Mega filtering', () => {
   assert.strictEqual(qMegas.results.length + qNonMegas.results.length, engine.pokemon.length);
 });
 
+// 8b. Regulation Debut Filtering
+test('Query: Regulation Debut multi-select (M-C and M-D only)', () => {
+  const engine = new PokemonQueryEngine(db);
+  const regs = engine.getAvailableRegulations();
+  assert.deepStrictEqual(regs, ['M-A', 'M-B', 'M-C', 'M-D']);
+
+  const qCD = engine.query({ regulations: ['M-C', 'M-D'] });
+  assert.strictEqual(qCD.results.length, 61, 'M-C (31) + M-D (30) should equal 61 Pokémon');
+  for (const p of qCD.results) {
+    assert(p.regulation === 'M-C' || p.regulation === 'M-D', `${p.name} must be from M-C or M-D`);
+  }
+  assert(qCD.results.some(p => p.id === 'salamencemega'), 'Mega Salamence (M-C) should be included');
+  assert(qCD.results.some(p => p.id === 'heatranmega'), 'Mega Heatran (M-D) should be included');
+  assert(!qCD.results.some(p => p.id === 'charizard'), 'Charizard (M-A) should be excluded');
+  assert(!qCD.results.some(p => p.id === 'raichumegax'), 'Mega Raichu X (M-B) should be excluded');
+});
+
 // 9. Full Text Search & Dex Number
 test('Query: Search by Dex number and name', () => {
   const engine = new PokemonQueryEngine(db);

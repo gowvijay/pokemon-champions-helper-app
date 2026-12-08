@@ -88,7 +88,43 @@
     
     <!-- Filter Control Panel -->
     <section class="filter-panel" aria-label="Query and Filter Controls">
-      
+
+      <!-- Regulation Debut Multi-Select Filter -->
+      <div class="filter-card regulation-filter-card">
+        <div class="filter-card-header regulation-header">
+          <div class="header-title-group">
+            <div class="feature-icon-badge" aria-hidden="true">📅</div>
+            <div>
+              <h2 class="card-title">Regulation Debut</h2>
+              <p class="card-desc">Filter Pokémon and Mega Evolutions by the regulation they were added in (multi-select)</p>
+            </div>
+          </div>
+          <button type="button" id="clear-regulations-btn" class="btn-text hidden">Clear</button>
+        </div>
+
+        <div class="regulation-controls-row">
+          <div class="pill-group regulation-pill-group" id="regulation-pill-group" role="group" aria-label="Filter by regulation added">
+            <button type="button" class="pill-btn regulation-pill" data-regulation="M-A" aria-pressed="false">
+              <span>Reg M-A</span>
+              <span class="regulation-count">272</span>
+            </button>
+            <button type="button" class="pill-btn regulation-pill" data-regulation="M-B" aria-pressed="false">
+              <span>Reg M-B</span>
+              <span class="regulation-count">+38</span>
+            </button>
+            <button type="button" class="pill-btn regulation-pill" data-regulation="M-C" aria-pressed="false">
+              <span>Reg M-C</span>
+              <span class="regulation-count">+31</span>
+            </button>
+            <button type="button" class="pill-btn regulation-pill" data-regulation="M-D" aria-pressed="false">
+              <span>Reg M-D</span>
+              <span class="regulation-count">+30</span>
+            </button>
+          </div>
+          <span class="matrix-hint" id="regulation-selection-summary">Showing all regulations (M-A through M-D). Select one or more to filter.</span>
+        </div>
+      </div>
+
       <!-- Primary Feature: Interactive Defensive Matchups Matrix -->
       <div class="filter-card defensive-matrix-card">
         <div class="filter-card-header">
